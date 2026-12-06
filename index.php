@@ -6,7 +6,7 @@ global $pdo;
 $stmt = $pdo->query("SELECT * FROM items ORDER BY id ASC");
 $items = $stmt->fetchAll();
 
-// دسته‌بندی آیتم‌ها
+
 $sections_data = [
     'grafana' => [],
     'portal'  => [],

@@ -1,11 +1,11 @@
 <?php
 require_once 'functions.php';
-require_admin(); // فقط ادمین‌ها اجازه ورود دارند
+require_admin(); 
 
 global $pdo;
 $message = '';
 
-// --- ۱. پردازش درخواست‌های حذف ---
+
 if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
     $stmt = $pdo->prepare("DELETE FROM items WHERE id = ?");
@@ -13,7 +13,7 @@ if (isset($_GET['delete'])) {
     $message = "آیتم با موفقیت حذف شد.";
 }
 
-// --- ۲. پردازش درخواست‌های افزودن یا ویرایش ---
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_item'])) {
     $id = $_POST['id'] ?? null;
     $section = $_POST['section'];
@@ -24,25 +24,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_item'])) {
     $ssh_pass = trim($_POST['ssh_password'] ?? '');
 
     if ($id) {
-        // ویرایش
+        
         $stmt = $pdo->prepare("UPDATE items SET section=?, title=?, url=?, ip_address=?, ssh_username=?, ssh_password=? WHERE id=?");
         $stmt->execute([$section, $title, $url, $ip, $ssh_user, $ssh_pass, $id]);
         $message = "آیتم با موفقیت ویرایش شد.";
     } else {
-        // افزودن جدید
+        
         $stmt = $pdo->prepare("INSERT INTO items (section, title, url, ip_address, ssh_username, ssh_password) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([$section, $title, $url, $ip, $ssh_user, $ssh_pass]);
         $message = "آیتم جدید با موفقیت اضافه شد.";
     }
 }
 
-// --- ۳. پردازش افزودن کاربر جدید ---
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_user'])) {
     $new_user = trim($_POST['new_username']);
     $new_pass = trim($_POST['new_password']);
     $new_role = $_POST['new_role'];
     
-    // چک کردن اینکه تکراری نباشد
+    
     $check = $pdo->prepare("SELECT id FROM users WHERE username = ?");
     $check->execute([$new_user]);
     if ($check->fetch()) {
@@ -54,22 +54,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_user'])) {
     }
 }
 
-// --- ۴. پردازش حذف کاربر ---
+
 if (isset($_GET['delete_user'])) {
     $uid = (int)$_GET['delete_user'];
-    if ($uid !== $_SESSION['user_id']) { // ادمین خودش را حذف نکند
+    if ($uid !== $_SESSION['user_id']) { 
         $stmt = $pdo->prepare("DELETE FROM users WHERE id = ?");
         $stmt->execute([$uid]);
         $message = "کاربر با موفقیت حذف شد.";
     }
 }
 
-// --- دریافت داده‌ها برای نمایش ---
+
 $items = $pdo->query("SELECT * FROM items ORDER BY section, id DESC")->fetchAll();
 $users = $pdo->query("SELECT * FROM users ORDER BY id DESC")->fetchAll();
 $logs = $pdo->query("SELECT logs.*, users.username FROM logs LEFT JOIN users ON logs.user_id = users.id ORDER BY logs.id DESC LIMIT 50")->fetchAll();
 
-// اگر درخواست ویرایش داریم، اطلاعات آن آیتم را بیاور
+
 $edit_item = null;
 if (isset($_GET['edit'])) {
     $stmt = $pdo->prepare("SELECT * FROM items WHERE id = ?");
@@ -129,7 +129,7 @@ if (isset($_GET['edit'])) {
     <?php endif; ?>
 
     <div class="grid-2">
-        <!-- ستون راست: مدیریت آیتم‌ها (لینک‌ها و سرورها) -->
+        
         <div>
             <div class="panel">
                 <h2><?= $edit_item ? 'ویرایش آیتم' : 'افزودن آیتم جدید' ?></h2>

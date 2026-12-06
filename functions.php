@@ -1,7 +1,7 @@
 <?php
 require_once 'config.php';
 
-// ۱. تابع بررسی لاگین بودن کاربر
+
 function require_login() {
     if (!isset($_SESSION['user_id'])) {
         header('Location: login.php');
@@ -9,16 +9,16 @@ function require_login() {
     }
 }
 
-// ۲. تابع بررسی ادمین بودن کاربر
+
 function require_admin() {
     require_login();
     if ($_SESSION['role'] !== 'admin') {
-        header('Location: index.php'); // اگر ادمین نبود، به صفحه اصلی برگردد
+        header('Location: index.php'); 
         exit;
     }
 }
 
-// ۳. تابع ثبت لاگ فعالیت‌ها
+
 function log_action($action) {
     global $pdo;
     if (isset($_SESSION['user_id'])) {
@@ -27,7 +27,7 @@ function log_action($action) {
     }
 }
 
-// ۴. تابع محافظت در برابر کدهای مخرب (XSS)
+
 function e($string) {
     return htmlspecialchars($string ?? '', ENT_QUOTES, 'UTF-8');
 }

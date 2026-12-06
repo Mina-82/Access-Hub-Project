@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = trim($_POST['password'] ?? '');
     $confirm  = trim($_POST['confirm'] ?? '');
 
-    // اعتبارسنجی ساده
+    
     if ($username === '' || $password === '' || $confirm === '') {
         $error = 'لطفاً همه فیلدها را پر کنید.';
     } elseif (strlen($username) < 3) {
@@ -19,14 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($password !== $confirm) {
         $error = 'رمز عبور و تکرار آن یکسان نیستند.';
     } else {
-        // چک کردن اینکه نام کاربری تکراری نباشد
+        
         $check = $pdo->prepare("SELECT id FROM users WHERE username = ?");
         $check->execute([$username]);
         
         if ($check->fetch()) {
             $error = 'این نام کاربری قبلاً گرفته شده است. لطفاً نام دیگری انتخاب کنید.';
         } else {
-            // ثبت کاربر جدید (به صورت ساده)
+            
             $stmt = $pdo->prepare("INSERT INTO users (username, password, role) VALUES (?, ?, 'user')");
             $stmt->execute([$username, $password]);
             $success = 'ثبت‌نام با موفقیت انجام شد! <br> <a href="login.php" style="color:#6b21a8;font-weight:bold;">همین حالا وارد شوید</a>';

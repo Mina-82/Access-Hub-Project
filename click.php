@@ -18,17 +18,17 @@ if (!$item) {
     die("آیتم مورد نظر پیدا نشد.");
 }
 
-// ثبت لاگ کلیک
+
 $action_text = "کلیک روی: " . $item['title'] . " (بخش " . $item['section'] . ")";
 log_action($action_text);
 
-// اگر آیتم لینک داشت (پورتال یا گرافانا) به آنجا برو
+
 if (!empty($item['url'])) {
     header("Location: " . $item['url']);
     exit;
 }
 
-// اگر آیتم لینک نداشت (سرور SSH یا ROP) اطلاعات را نشان بده
+
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">

@@ -1,9 +1,9 @@
 <?php
-require_once 'config.php'; // اتصال به دیتابیس
+require_once 'config.php'; 
 
 $error = '';
 
-// اگر فرم ارسال شد
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -11,22 +11,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($username === '' || $password === '') {
         $error = 'لطفاً نام کاربری و رمز عبور را وارد کنید.';
     } else {
-        // جستجوی کاربر در دیتابیس (چون رمزها ساده هستند، مستقیم چک می‌کنیم)
+        
         $stmt = $pdo->prepare('SELECT * FROM users WHERE username = ? AND password = ?');
         $stmt->execute([$username, $password]);
         $user = $stmt->fetch();
 
         if ($user) {
-            // ورود موفق: ذخیره اطلاعات در سشن
+            
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
             $_SESSION['role'] = $user['role'];
 
-            // ثبت در جدول لاگ‌ها که ادمین بعداً ببیند
+            
             $log_stmt = $pdo->prepare("INSERT INTO logs (user_id, action) VALUES (?, 'ورود به سیستم')");
             $log_stmt->execute([$user['id']]);
 
-            // هدایت به صفحه اصلی
+            
             header('Location: index.php');
             exit;
         } else {
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
-        /* پس‌زمینه گرادیان بنفش و صورتی */
+        
         body { 
             font-family: Tahoma, sans-serif; 
             background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); /* گرادیان ملایم */
@@ -55,25 +55,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             height: 100vh; 
         }
         
-        /* باکس سفید وسط */
+        
         .auth-box { 
             background: #ffffff; 
             padding: 35px 30px; 
             border-radius: 16px; 
             width: 360px; 
-            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3); /* سایه بنفش ملایم */
-            border-top: 5px solid #d946ef; /* نوار صورتی بالای باکس */
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3); 
+            border-top: 5px solid #d946ef; 
         }
         
-        /* عنوان */
+        
         h2 { 
             text-align: center; 
-            color: #6b21a8; /* رنگ بنفش تیره */
+            color: #6b21a8; 
             margin-bottom: 25px; 
             font-size: 24px;
         }
         
-        /* فیلدهای ورودی */
+        
         input { 
             width: 100%; 
             padding: 12px; 
@@ -84,18 +84,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             transition: all 0.3s ease;
         }
         
-        /* وقتی روی فیلد کلیک می‌کنیم */
+        
         input:focus {
-            border-color: #d946ef; /* حاشیه صورتی */
+            border-color: #d946ef; 
             outline: none;
             box-shadow: 0 0 8px rgba(217, 70, 239, 0.2);
         }
         
-        /* دکمه */
+        
         button { 
             width: 100%; 
             padding: 12px; 
-            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%); /* گرادیان بنفش به صورتی */
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%); 
             color: #fff; 
             border: none; 
             border-radius: 8px; 
@@ -107,13 +107,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             transition: transform 0.2s, box-shadow 0.2s;
         }
         
-        /* افکت هاور دکمه */
+        
         button:hover { 
             transform: translateY(-2px); /* کمی بالا می‌پرد */
             box-shadow: 0 6px 15px rgba(236, 72, 153, 0.4); /* سایه صورتی */
         }
         
-        /* پیام خطا */
         .error { 
             color: #dc2626; 
             text-align: center; 
