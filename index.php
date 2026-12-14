@@ -95,8 +95,8 @@ foreach ($items as $item) {
                             <a href="click.php?id=<?= $item['id'] ?>" target="_blank" class="visit-btn">مشاهده</a>
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                                 <div class="admin-actions">
-                                    <a href="admin.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
-                                    <a href="admin.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
+                                    <a href="admin_grafana.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
+                                    <a href="admin_grafana.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -105,7 +105,7 @@ foreach ($items as $item) {
             <?php endif; ?>
         </div>
         <?php if ($_SESSION['role'] === 'admin'): ?>
-            <a href="admin.php?add=grafana" class="add-btn">+ Add Dashboard</a>
+            <a href="admin_grafana.php?add=grafana" class="add-btn">+ Add Dashboard</a>
         <?php endif; ?>
     </div>
 
@@ -125,8 +125,8 @@ foreach ($items as $item) {
                             <a href="click.php?id=<?= $item['id'] ?>" target="_blank" class="visit-btn">ورود</a>
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                                 <div class="admin-actions">
-                                    <a href="admin.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
-                                    <a href="admin.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
+                                    <a href="admin_portal.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
+                                    <a href="admin_portal.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -135,7 +135,7 @@ foreach ($items as $item) {
             <?php endif; ?>
         </div>
         <?php if ($_SESSION['role'] === 'admin'): ?>
-            <a href="admin.php?add=portal" class="add-btn">+ Add Portal</a>
+            <a href="admin_portal.php?add=portal" class="add-btn">+ Add Portal</a>
         <?php endif; ?>
     </div>
 
@@ -156,8 +156,8 @@ foreach ($items as $item) {
                             <a href="click.php?id=<?= $item['id'] ?>" target="_blank" class="visit-btn">اتصال</a>
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                                 <div class="admin-actions">
-                                    <a href="admin.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
-                                    <a href="admin.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
+                                    <a href="admin_rop.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
+                                    <a href="admin_rop.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -166,7 +166,7 @@ foreach ($items as $item) {
             <?php endif; ?>
         </div>
         <?php if ($_SESSION['role'] === 'admin'): ?>
-            <a href="admin.php?add=rop" class="add-btn">+ Add Server</a>
+            <a href="admin_rop.php?add=rop" class="add-btn">+ Add Server</a>
         <?php endif; ?>
     </div>
 
@@ -186,8 +186,8 @@ foreach ($items as $item) {
                         <div class="item-actions">
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                                 <div class="admin-actions">
-                                    <a href="admin.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
-                                    <a href="admin.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
+                                    <a href="admin_ssh.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
+                                    <a href="admin_ssh.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -196,7 +196,7 @@ foreach ($items as $item) {
             <?php endif; ?>
         </div>
         <?php if ($_SESSION['role'] === 'admin'): ?>
-            <a href="admin.php?add=ssh" class="add-btn">+ Add SSH Server</a>
+            <a href="admin_ssh.php?add=ssh" class="add-btn">+ Add SSH Server</a>
         <?php endif; ?>
     </div>
 </div>
