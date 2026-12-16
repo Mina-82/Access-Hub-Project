@@ -186,8 +186,10 @@ foreach ($items as $item) {
                         <div class="item-actions">
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                                 <div class="admin-actions">
+                                    <a href="click.php?id=<?= $item['id'] ?>" target="_blank" class="visit-btn">اتصال</a>
                                     <a href="admin_ssh.php?edit=<?= $item['id'] ?>" class="edit">Edit</a>
                                     <a href="admin_ssh.php?delete=<?= $item['id'] ?>" class="delete" onclick="return confirm('حذف شود؟')">Delete</a>
+                                    
                                 </div>
                             <?php endif; ?>
                         </div>
